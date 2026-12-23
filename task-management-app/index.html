@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PERSONAL WORKSPACE</p>
+        <h1>TaskFlow <span>✓</span></h1>
+        <p class="subtitle">Plan your work. Make progress. Get things done.</p>
+      </div>
+      <div class="date" id="today"></div>
+    </header>
+
+    <section class="summary" aria-label="Task summary">
+      <article class="stat"><span>Total tasks</span><strong id="totalCount">0</strong></article>
+      <article class="stat"><span>Pending</span><strong id="pendingCount">0</strong></article>
+      <article class="stat"><span>Completed</span><strong id="completedCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <h2 id="formTitle">Add a task</h2>
+      <form id="taskForm">
+        <label for="taskInput">Task name</label>
+        <div class="form-row">
+          <input id="taskInput" type="text" placeholder="e.g. Learn Git branching" maxlength="100" required>
+          <button type="submit" id="submitButton">Add task</button>
+        </div>
+        <p class="hint" id="formHint">Keep it clear and actionable.</p>
+      </form>
+    </section>
+
+    <section class="tasks-section">
+      <div class="section-heading">
+        <div><h2>Your tasks</h2><p class="subtitle">Select a filter to focus your list.</p></div>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="pending">Pending</button>
+          <button class="filter" data-filter="completed">Completed</button>
+        </div>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty">No tasks here yet. Add one above to get started.</p>
+    </section>
+    <footer>TaskFlow · Your tasks are saved in this browser.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
